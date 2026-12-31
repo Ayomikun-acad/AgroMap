@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgroMap — Know your price before you sell</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,sans-serif;background:#0d2818;color:#f2f7f0;padding:24px}
+h1{font-size:clamp(2rem,6vw,3.4rem)} .accent{color:#7ee787} p{color:#c9d8c5;margin:14px 0;max-width:60ch;line-height:1.6}
+.card{background:#14351f;border:1px solid #2a5a36;border-radius:16px;padding:18px;margin:14px 0;max-width:720px}
+select,button{padding:12px;border-radius:10px;border:0;font-size:1rem}button{background:#7ee787;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:10px;border-bottom:1px solid #2a5a36;text-align:left}
+.best{color:#7ee787;font-weight:700}.note{font-size:.85rem;color:#9db89a}
+</style></head><body>
+<h1>🌾 Agro<span class="accent">Map</span></h1>
+<p><strong>Know your price before you sell.</strong> Farmers lose money selling blind.
+AgroMap shows what your produce is worth in markets near and far — today.</p>
+<div class="card">
+<label>Crop <select id="crop"><option>Tomato (basket)</option><option>Maize (bag)</option><option>Cassava (tonne)</option><option>Yam (100 tubers)</option><option>Pepper (bag)</option></select></label>
+<button onclick="show()">Check prices</button>
+<div id="out"></div>
+<p class="note">Demo data for illustration — live market reporting coming.</p>
+</div>
+<div class="card"><h3>How it will work</h3>
+<p>1. Market reporters send daily prices by WhatsApp.<br>
+2. Farmers check by web, SMS, or voice call — in their language.<br>
+3. Sell where the price is best, or negotiate with proof.</p></div>
+<script>
+const data={
+"Tomato (basket)":[["Oyo (farmgate)",5000],["Ibadan Bodija",9500],["Lagos Mile 12",18000],["Abuja Wuse",16500]],
+"Maize (bag)":[["Kaduna",42000],["Ibadan",51000],["Lagos",58000]],
+"Cassava (tonne)":[["Ogun farmgate",38000],["Ibadan",52000],["Lagos processors",67000]],
+"Yam (100 tubers)":[["Benue farmgate",90000],["Abuja",150000],["Lagos",175000]],
+"Pepper (bag)":[["Kano",28000],["Ibadan",39000],["Lagos Mile 12",52000]]};
+function show(){const c=document.getElementById('crop').value;const rows=data[c];
+const best=Math.max(...rows.map(r=>r[1]));
+document.getElementById('out').innerHTML='<table><tr><th>Market</th><th>Price</th><th></th></tr>'+
+rows.map(r=>`<tr><td>${r[0]}</td><td>₦${r[1].toLocaleString()}</td><td class="best">${r[1]===best?'★ best':''}</td></tr>`).join('')+'</table>'+
+`<p>Selling blind could cost you <strong class="best">₦${(best-rows[0][1]).toLocaleString()}</strong> on this crop.</p>`;}
+show();
+</script></body></html>
